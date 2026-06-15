@@ -56,10 +56,10 @@ type messageTextReturn = {
   error: () => void;
 };
 
-export const BEFORE = "I'm not a robot";
-export const DURING = "Processing...";
-export const AFTER = "Verified!";
-export const ERROR = "Something went wrong";
+export const BEFORE = "Não sou um robô";
+export const DURING = "Processando...";
+export const AFTER = "Verificado!";
+export const ERROR = "Algo deu errado";
 
 export const messageText = (): messageTextReturn => {
   const conatinerID = "widget__verification-text";

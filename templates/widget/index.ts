@@ -60,6 +60,7 @@ export const solveCaptchaRunner = async (worker: Worker, e: Event): Promise<void
       CONST.messageText().before();
       CONST.btn().ariaChecked = <any>false;
       LOCK = false;
+      document.body.classList.remove("state-processing", "state-verified", "state-error");
       return;
     }
     e.preventDefault();
@@ -67,6 +68,8 @@ export const solveCaptchaRunner = async (worker: Worker, e: Event): Promise<void
 
     // 1. show during
     CONST.messageText().during();
+    document.body.classList.add("state-processing");
+    document.body.classList.remove("state-verified", "state-error");
     // 1. get config
     const config = await fetchPoWConfig();
     const max_recorded_nonce = config.max_recorded_nonce;
@@ -104,6 +107,8 @@ export const solveCaptchaRunner = async (worker: Worker, e: Event): Promise<void
         width = 100;
         setWidth(width);
         CONST.messageText().after();
+        document.body.classList.remove("state-processing");
+        document.body.classList.add("state-verified");
         LOCK = false;
       }
       if (resp.type === "progress") {
@@ -117,6 +122,8 @@ export const solveCaptchaRunner = async (worker: Worker, e: Event): Promise<void
   } catch (e) {
     CONST.messageText().error();
     console.error(e);
+    document.body.classList.remove("state-processing");
+    document.body.classList.add("state-error");
     LOCK = false;
   }
 };

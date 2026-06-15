@@ -8,7 +8,7 @@ services:
   mcaptcha:
     image: mcaptcha/mcaptcha:latest
     ports:
-      - 7000:7000
+      - 7001:7000
     env_file:
       - .env.docker-compose
     depends_on:
